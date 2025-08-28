@@ -2926,7 +2926,32 @@
     },
     "MigrationStartParameters": {
       "title": "Start a migration to Redis Enterprise",
+      "description": "Parameters for a Redis Enterprise migration operation.",
       "type": "object",
+      "discriminator": "sourceType",
+      "properties": {
+        "sourceType": {
+          "type": "string",
+          "description": "Describes the source of the migration operation.",
+          "enum": [
+            "AzureCacheForRedis"
+          ]
+        }
+      },
+      "required": [
+        "sourceType"
+      ]
+    },
+    "AzureCacheForRedisMigrationStartParameters": {
+      "title": "Start a migration from Azure Cache for Redis to Redis Enterprise",
+      "description": "Parameters for a Redis Enterprise migration operation from Azure Cache for Redis.",
+      "type": "object",
+      "x-ms-discriminator-value": "AzureCacheForRedis",
+      "allOf": [
+        {
+          "$ref": "#/definitions/MigrationStartParameters"
+        }
+      ],
       "properties": {
         "sourceResourceId": {
           "type": "string",
@@ -2943,8 +2968,7 @@
       },
       "required": [
         "sourceResourceId"
-      ],
-      "description": "Parameters for a Redis Enterprise migration operation."
+      ]
     }
   },
   "parameters": {
